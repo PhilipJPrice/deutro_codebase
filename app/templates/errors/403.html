@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="error-main">
+	<div class="error-page">
+		<h1>Forbidden Page (403)</h1>		
+		<h4>Permission required to access this page</h4>
+		<p>
+			<a title="Back to Deutro Homepage"
+				href="{{ url_for('index.index') }}"
+				class="error-link"
+			>
+				Back to Deutro
+			</a>
+		</p>
+	</div>
+</main>
+{% endblock %}

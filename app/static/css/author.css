@@ -1,0 +1,49 @@
+.button {
+	color: #EEE !important;
+	cursor: pointer !important;
+}
+
+.top-div {
+	margin-top: 0;
+}
+
+.sidebar-div, .left-div, .right-div, .bottom-div {
+	display: none !important;
+}
+
+.center-div {
+	text-align: center !important;
+}
+
+.title-size {
+	width: 70vw;
+}
+
+.title-font{
+	font-family: Georgia, serif; 
+	font-weight: 500; 
+	font-size: 1.3rem; 
+	line-height: 1.5rem;
+	text-align: center;
+}
+
+.body-size {
+	width: 95vw !important;
+	height: 65vh !important;
+	margin-right: 1em;
+}
+
+.body-font{
+	font-family: "Lucida Console", Courier, monospace; 
+	font-weight: 200; 
+	font-size: .8rem;
+}
+
+@media (min-width: 1024px) {
+	.title-size{
+		width: 50vw
+	}
+	.body-size{
+		width: 70vw !important;
+	}
+}

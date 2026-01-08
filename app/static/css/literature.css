@@ -1,0 +1,33 @@
+table h3 {
+	color: #FFF;
+	line-height: 1.2rem;
+}
+
+table p {
+	line-height: .5rem;
+}
+
+header {
+	text-align: center;
+}
+
+.sidebar-div {
+	display: none !important;
+}
+
+.center-div {
+	min-width: 50vw !important;
+	min-height: 62vh !important;
+	justify-content: center !important;
+}
+
+.button {
+	margin-left: 20px;
+	color: #EEE !important;
+}
+
+.pagination {
+	font-size: 22px !important;
+	color: #EEE !important;
+}
+

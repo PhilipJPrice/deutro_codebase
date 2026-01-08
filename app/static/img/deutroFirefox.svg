@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="100px" height="100px" viewBox="0 0 100 100" enable-background="new 0 0 100 100" xml:space="preserve">
+<g id="Border_1_">
+	<g id="Border">
+		
+			<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="-467.958" y1="741" x2="-368.041" y2="741" gradientTransform="matrix(1 0 0 1 468 -691)">
+			<stop  offset="0" style="stop-color:#B7A123"/>
+			<stop  offset="1" style="stop-color:#8E7B1C"/>
+		</linearGradient>
+		<path fill="#0F2937" stroke="url(#SVGID_1_)" stroke-width="2" stroke-miterlimit="10" d="M98.959,72.635
+			c0,14.538-11.786,26.324-26.324,26.324h-45.27c-14.538,0-26.323-11.786-26.323-26.324v-45.27
+			c0-14.538,11.786-26.323,26.323-26.323h45.27c14.538,0,26.324,11.786,26.324,26.323V72.635z"/>
+	</g>
+</g>
+<g id="Deutro">
+	<ellipse cx="49.771" cy="49.649" rx="42.504" ry="42.342"/>
+	
+		<radialGradient id="SVGID_2_" cx="-419.8037" cy="740.8691" r="49.8322" gradientTransform="matrix(0.9999 0 0 1 469.4022 -691)" gradientUnits="userSpaceOnUse">
+		<stop  offset="0.7388" style="stop-color:#FFFFFF;stop-opacity:0"/>
+		<stop  offset="0.8057" style="stop-color:#FFFFFF;stop-opacity:0.4301"/>
+		<stop  offset="0.8165" style="stop-color:#FFFFFF;stop-opacity:0.5"/>
+		<stop  offset="0.8231" style="stop-color:#DBC01F"/>
+		<stop  offset="0.8304" style="stop-color:#F1DC3A"/>
+		<stop  offset="0.835" style="stop-color:#F5E13F"/>
+		<stop  offset="0.8615" style="stop-color:#DBC01F"/>
+		<stop  offset="0.8719" style="stop-color:#B9A21A;stop-opacity:0.9243"/>
+		<stop  offset="0.8889" style="stop-color:#897813;stop-opacity:0.8007"/>
+		<stop  offset="0.9065" style="stop-color:#5F530D;stop-opacity:0.6737"/>
+		<stop  offset="0.9241" style="stop-color:#3C3509;stop-opacity:0.5453"/>
+		<stop  offset="0.9421" style="stop-color:#221E05;stop-opacity:0.4153"/>
+		<stop  offset="0.9603" style="stop-color:#0F0D02;stop-opacity:0.2828"/>
+		<stop  offset="0.9791" style="stop-color:#040301;stop-opacity:0.1464"/>
+		<stop  offset="0.9993" style="stop-color:#000000;stop-opacity:0"/>
+	</radialGradient>
+	<rect x="0.114" y="-0.261" opacity="0.8" fill="url(#SVGID_2_)" enable-background="new    " width="99.053" height="100.261"/>
+	
+		<radialGradient id="SVGID_3_" cx="-419.7822" cy="739.8242" r="43.6116" gradientTransform="matrix(0.9999 0 0 1 469.4022 -691)" gradientUnits="userSpaceOnUse">
+		<stop  offset="0.7388" style="stop-color:#FFFFFF;stop-opacity:0"/>
+		<stop  offset="0.8057" style="stop-color:#FFFFFF;stop-opacity:0.4301"/>
+		<stop  offset="0.8555" style="stop-color:#DBC01F"/>
+		<stop  offset="0.8841" style="stop-color:#897813;stop-opacity:0.8007"/>
+		<stop  offset="0.9024" style="stop-color:#5F530D;stop-opacity:0.6737"/>
+	</radialGradient>
+	<circle opacity="0.8" fill="url(#SVGID_3_)" enable-background="new    " cx="49.662" cy="48.824" r="43.61"/>
+	<g opacity="0.8">
+		<text transform="matrix(0.9999 0 0 1 19.2529 51.5918)" fill="#FDFF00" font-family="'Athelas-Bold'" font-size="9.4077">D  E  U  T  R  O</text>
+	</g>
+	
+		<ellipse fill="#FFFFFF" stroke="#FDFF00" stroke-width="0.25" stroke-miterlimit="10" cx="49.674" cy="39.312" rx="2.055" ry="0.654"/>
+</g>
+</svg>

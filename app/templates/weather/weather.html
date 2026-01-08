@@ -1,0 +1,88 @@
+{% extends 'main.html' %}
+
+{% block substyles %}
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/weather.css') }}"
+	/>
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/components/buttons.css') }}"
+	/>
+{% endblock %}
+
+{% block subscripts %}
+	<script 
+		src="{{ url_for('static', filename='javascript/weather/weather.js') }}">
+	</script>
+{% endblock %}
+
+{% block top %}
+	<form action="" method="post">
+		{{ weather.csrf_token }}
+		{{ weather.hidden_tag() }}
+		<p>
+			{{ weather.location.label }} (City, Country, Region, or Zipcode)<br>
+			{{ weather.location(size=32, id="name", class_="font-form", placeholder="Tokyo, Japan") }}
+			{{ weather.submit(class_="btn") }}<br>
+				{% if json.error  %}
+					<span class="error">{{json.error.message }}</span>
+				{% endif %}
+		</p>
+	</form>
+{% endblock %}
+
+{% block center %}
+
+	{% if json %}
+		<p>{#{json}#}</p>
+	{% endif %}
+
+		<table>
+			<tr>
+				<th>Location</th>
+				<th>Local Time</th>
+				<th>Temperature</th>
+				<th>Condition</th>
+				<th>Wind</th>
+				<th>Pressure</th>
+				<th>Precipitation</th>
+				<th>Humidity</th>
+				<th>Cloud</th>
+				<th>Feels Like</th>
+				<th>Delete</th>
+			</tr>
+			{% if json.location and json.current %}
+			<tr>
+			{% if json.location.country == 'United States of America' %}
+				<td>{{json.location.name}}, 
+					{{json.location.region}}
+				</td>
+			{% else %}
+				<td>{{json.location.name}}, 
+					{{json.location.country}}
+				</td>
+			{% endif %}
+				<td>{{json.location.localtime}}</td>
+				<td>{{json.current.temp_c}}&deg;C / {{json.current.temp_f}}&deg;F</td>
+				<td>{{json.current.condition.text}}</td>
+				<td>{{json.current.wind_mph}}mph / {{json.current.wind_kph}}kph - {{json.current.wind_degree}}&deg;</td>
+				<td>{{json.current.pressure_mb}}mb / {{json.current.pressure_in}}in</td>
+				<td>{{json.current.precip_mm}}mm / {{json.current.precip_in}}in</td>
+				<td>{{json.current.humidity}}%</td>
+				<td>{{json.current.cloud}}%</td>
+				<td>{{json.current.feelslike_c}}&deg;C / {{json.current.feelslike_f}}&deg;F
+				</td>
+				<td><a class="delete">x</a></td>
+			</tr>
+		</table>
+	{% endif %}
+{% endblock %}
+
+{% block bottom %}
+<p>Powered by 
+	<a href="https://www.weatherapi.com/" title="Free Weather API">
+		WeatherAPI.com
+	</a>
+</p>
+{% endblock %}

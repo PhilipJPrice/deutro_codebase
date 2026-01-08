@@ -1,0 +1,86 @@
+{% extends 'main.html' %}
+
+{% block substyles %}
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/components/buttons.css') }}"
+	/>
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/literature.css') }}"
+	/>
+{% endblock %}
+
+{% block subscripts %}
+	<script 
+		src="{{ url_for('static', filename='javascript/literature/articles.js') }}">
+	</script>
+{% endblock %}
+
+{% block buttons %}
+	{% if admin %}
+		<a title="Create Article"
+			 href="{{ url_for('literature.create_article') }}"
+			 class="button"
+			 meta="Links to Create Article Page"
+		>
+		Create
+		</a>
+	{% endif %}
+{% endblock %}
+
+{% block title %}
+	Articles
+{% endblock %}
+
+{% block center %}
+	<table>
+		{% for post in posts %}
+			<tr>
+				<td>
+					<h3>
+						<a title="{{ post.title }}"
+							 href="{{ url_for('literature.post', post_id=post.id) }}">
+							{{ post.title }}
+						</a>
+					</h3>
+					<p>
+						<a title="{{ post.username }} Profile Page"
+							 href="/profile/{{ post.username }}">
+							{{ post.username }}
+						</a>
+					</p>
+					<p>{{ post.timestamp.strftime('%d %B, %Y') }}</p>
+				</td>
+			</tr>
+		{% endfor %}
+	</table>
+{% endblock %}
+
+{% block bottom %}
+<div>
+  {% if prev_url %}
+    <a href="{{ prev_url }}" class="pagination">&lt;</a>
+  {% endif %}
+
+		{%- for page in pagination.iter_pages() %}
+			{% if page %}
+				{% if page != pagination.page %}
+				<a id="page-{{ loop.index }}" class="index">{{ page }}</a>	
+				{% else %}
+					<strong>{{ page }}</strong>
+				{% endif %}
+			{% else %}
+				<span>...</span>
+			{% endif %}
+		{%- endfor %}
+
+  {% if next_url %}
+    <a href="{{ next_url }}" class="pagination">&gt;</a>
+  {% endif %}
+  
+</div>
+<div>
+	<a href="{{ url_for('literature.weather') }}">Weather Link</a>
+</div>
+{% endblock %}

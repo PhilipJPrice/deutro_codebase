@@ -1,0 +1,111 @@
+/* -----Profile Page----- */
+.main-profile {
+	min-height: 85vh;
+	max-width: 95vw;
+}
+
+.profile-header {
+	display: flex;
+	margin-top: 1.25em;
+	margin-left: .25em;
+	justify-content: space-between;
+}
+
+.profile-header span {
+	display: flex;
+
+}
+.profile-header p {
+	margin-left: .5em;
+	font-size: 1.8rem;
+	line-height: .2rem;
+}
+
+.avatar {
+	border-radius: 20%;
+	-moz-border-radius: 20%;
+	-webkit-border-radius: 20%;
+}
+
+.last-logged-in {
+	display: flex;
+	align-items: center;
+	line-height: .25rem;
+}
+
+.last-logged-in p {
+	margin-left: .5em;
+}
+
+.profile-body {
+	margin-top: 3em;
+}
+
+.profile-body h4 {
+	color: #FFF;
+	font-weight: 800;
+	font-size: 110%;
+	line-height: 0rem;
+}
+
+.profile-body h3 {
+	color: #FFF;
+}
+
+.edit-profile {
+	display: flex;
+	justify-content: center;
+	text-align: center;
+	min-height: 85vh;
+	max-width: 95vw;
+}
+
+.edit-profile-btn{
+  border-radius: 8px;
+  height: 40px;
+  font-size: 13px;
+  font-weight: 450;
+  text-transform: uppercase;
+  padding: 0 20px;
+  letter-spacing: 1px;
+	margin-top: .75em;
+  display: -webkit-inline-flex;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-align-items: center;
+  -moz-align-items: center;
+  -ms-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  -moz-justify-content: center;
+  -ms-justify-content: center;
+  justify-content: center;
+  -ms-flex-pack: center;
+  text-align: center;
+  border: none;
+  background-color: rgba(16,39,112,.8);
+  color: white !important;
+}
+.edit-profile-btn:active,
+.edit-profile-btn:focus{
+	background-color: #102770;
+  color: #ffd700;
+  box-shadow: 0 4px 16px 0 rgba(16,39,112,.2);
+}
+.edit-profile-btn:hover{
+	background-color: #102770;
+  color: #ffd700;
+  box-shadow: 0 4px 16px 0 rgba(255,235,167,.2);
+}
+
+.edit-font-form {
+	background-color: rgb(31, 41, 55);
+	color: #c4c3ca;
+	font-family: 'Poppins', sans-serif;
+	font-weight: 500;
+	font-size: 1rem;
+	line-height: 1.2rem;
+	text-align: center;
+	margin-bottom: .5em;
+	border: 2.5px solid #0047AB;
+}

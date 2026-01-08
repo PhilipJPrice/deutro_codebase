@@ -1,0 +1,110 @@
+main {
+	min-height: 85vh;
+}
+
+h1,h2,h3 {
+	font-family: 'Work Sans', sans-serif;
+	color: #EEE;
+}
+
+p {
+	font-family: 'Taviraj', serif;
+	letter-spacing: .03em;
+}
+
+.main-div {
+	min-height: 85vh;
+	margin: 0 1rem;
+	display: flex;
+	flex-direction: column;
+}
+
+.top-div {
+	min-height: 10vh;
+	display: flex;
+	width: 100%;
+	overflow: scroll;
+	justify-content: center;
+	margin-top: 20px;
+}
+
+.top-text {
+	text-align: center;
+	color: #FFF;
+	width: 75%;
+}
+
+.top-buttons {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	padding-right: 1.5rem;
+	width: 100%;
+}
+
+.mr-10 {
+	margin-right: 10px;
+}
+
+.secondary-div {
+	display: flex;
+	height: auto;
+	width: 100%;
+	justify-content: center;
+}
+
+.center-div {
+	width: auto;
+	display: flex;
+	justify-content: center;
+}
+
+.center-inner {
+}
+
+.left-div {
+	width: 25%;
+	text-align: center;
+}
+
+.left-inner {
+}
+
+.right-div {
+	width: 25%;
+	text-align: center;
+}
+
+.right-inner {
+}
+
+.bottom-div {
+	text-align: center;
+	margin-top: 25px;
+	width: 100%;
+}
+
+.bottom-inner {
+}
+
+.flash-visibility {
+	visibility: hidden;
+}
+
+@media (max-width: 480px) {
+	.center-div {
+		height: 70%;
+		width: 100%;
+	}
+	.right-div {
+		height: 15%;
+		width: 100%;
+	}
+	.left-div {
+		height: 15%;
+		width: 100%;
+	}
+	.secondary-div {
+		flex-direction: column;
+	}
+}

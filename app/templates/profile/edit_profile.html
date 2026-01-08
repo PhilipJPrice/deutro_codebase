@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block styles %}
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}" />
+{% endblock %}
+
+{% block content %}
+<main class="edit-profile">
+	<div>
+		<h1>Edit Profile</h1>
+		<form action="" method="post">
+			{{ form.csrf_token }}
+			{{ form.hidden_tag() }}
+			<p>
+				{{ form.username.label }}<br>
+				{{ form.username(size=32, class_="edit-font-form") }}<br>
+				{% for error in form.username.errors %}
+					<span style="color: red;">{{ error }}</span>
+				{% endfor %}
+			</p>
+			<p>
+				{{ form.about_me.label }}<br>
+				{{ form.about_me(cols=50, rows=4, class_="edit-font-form") }}<br>
+				{% for error in form.about_me.errors %}
+					<span style="color: red;">{{ error }}</span>
+				{% endfor %}
+			</p>
+			<p>
+				{{ form.interest1.label }}<br>
+				{{ form.interest1(size=32, class_="edit-font-form") }}<br>
+				{{ form.interest2(size=32, class_="edit-font-form") }}<br>
+				{{ form.interest3(size=32, class_="edit-font-form") }}<br>
+				{{ form.interest4(size=32, class_="edit-font-form") }}<br>
+				{{ form.interest5(size=32, class_="edit-font-form") }}<br>
+			</p>
+			<p>{{ form.submit(class_="edit-profile-btn") }}</p>
+			<p>
+				<a title="Back to Profile Page" 
+					href="{{ url_for('profile.user', username=current_user.username) }}" 
+					class="edit-profile-btn"
+				>
+					Back
+				</a>
+			</p>
+		</form>
+	</div>
+</main>
+{% endblock %}

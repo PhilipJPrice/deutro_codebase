@@ -1,0 +1,37 @@
+{% extends 'main.html' %}
+
+{% block substyles %}
+	<link 
+	/>
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/birthday.css') }}"
+	/>
+{% endblock %}
+
+{% block subscripts%}
+	<script>
+		window.addEventListener('load', function(){
+    var newVideo = document.getElementById('birthday');
+    newVideo.addEventListener('ended', function() {
+        this.currentTime = 0;
+        this.play();
+    }, false);
+
+    newVideo.play();
+	</script>
+});
+{% endblock %}
+
+{% block title %}
+	<h1>Happy Birthday</h1>
+{% endblock %}
+
+{% block center %}
+	<img width="100%" height="auto" src="{{url_for('static', filename='img/birthday/white_border.svg')}}">
+	<video controls class="video" loop muted id="birthday">
+		<source src="{{url_for('static', filename='mp4/Birthday_Song4.mov')}}" type="video/mp4">
+		Your browser does not support the video tag.
+	</video>
+	<img width="100%" height="auto" src="{{url_for('static', filename='img/birthday/white_border2.svg')}}">
+{% endblock %}

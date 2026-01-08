@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+<!-- CSS Styles -->
+{% block styles %}
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/main.css') }}"
+	/>
+
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/components/sidebar.css') }}"
+	/>
+
+	<!-- Sub-CSS Files -->
+	{% block substyles %}
+	{% endblock %}
+
+{% endblock %}
+
+<!-- JavaScript Files -->
+{% block script %}
+	<script type="module" src="{{ url_for('static', 
+		filename='javascript/components/sidebar.js') }}"></script>
+	<!-- Sub-JavaScript Files -->
+	{% block subscripts %}
+	{% endblock %}
+{% endblock %}
+
+<!-- Main Block Content -->
+{% block content %}
+<main>
+
+	<!---<div class="flash-container flash-visibility">
+		<div class="flash">
+			<span id="flash-text"></span>
+		</div>
+	</div>-->
+
+	<!-- Sidebar -->
+	<div class="sidebar-div">
+		<div class="sidebar-icon" id="sidebar-icon">
+			<a><img width="20px" height="20px"
+					src="{{ url_for('static', filename='img/right-arrow.svg') }}" />
+			</a>
+		</div>
+		<div class="sidebar" id="sidebar">
+			<ul id="sidebar-ul">
+			</ul>
+		</div>
+	</div>
+
+	<!-- Main Div-->
+	<div class="main-div">
+		
+		<div class="top-buttons">
+			{% block buttons %}
+			{% endblock %}
+		</div>
+		
+		{% block top %}
+		{% endblock %}
+
+		<!-- Top Div -->
+		<div class="top-div">
+			<div class="top-text">
+				<h1 id="title">{% block title %}{% endblock %}</h1>
+				<h2 id="category">{% block category %}{% endblock %}</h2>
+				<h3 id="subcategory">{% block subcategory %}{% endblock %}</h3>
+				<p id="text"></p>
+			</div>
+		</div>
+
+		{% block fen %}
+		{% endblock %}
+
+		<!-- Secondary Div -->
+		<div class="secondary-div">
+
+			<!-- Left Div / Mobile Second Secondary Div -->
+			<div class="left-div">
+				<div class="left-inner">
+					{% block left %}
+					{% endblock %}
+				</div>
+			</div>
+			
+			<!-- Center Div / Mobile Top Secondary Div -->
+			<div class="center-div">
+				<div class="center-inner">
+					<!-- Inner Center Block -->
+					{% block center %}
+					{% endblock %}
+				</div>
+			</div>
+
+			<!-- Right Div / Mobile Third Secondary Div -->
+			<div class="right-div">
+				<div class="right-inner">
+					{% block right %}
+					{% endblock %}
+				</div>
+			</div>
+
+		</div>
+
+		<!-- Bottom Div -->
+		<div class="bottom-div">
+			<div class="bottom-inner">
+					{% block bottom %}
+					{% endblock %}
+			</div>
+		</div>
+
+	</div>
+
+</main>
+
+{% endblock %}

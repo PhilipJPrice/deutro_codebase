@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block styles %}
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
+{% endblock %}
+
+{% block content %}
+<main class="center">
+	<header>
+		<div class="">
+			<span>
+				<h2>Users</h2>
+			</span>
+		</div>
+	</header>
+
+	<div class="">
+		<table class="styled-table">
+			<thead>
+					<tr>
+						<th>ID</th>
+						<th>Username</th>
+						<th>Email</th>
+						<th>Email Confirmed</th>
+						<th>Admin</th>
+						<th>Subscriber</th>
+						<th>Date Created</th>
+						<th>Last Login</th>
+					<tr>
+				</thead>
+				<tbody>
+				{% for user in users %}
+					<tr>
+						<td>
+							{{ user.id }}
+						</td>
+						<td>
+							{{ user.username }}
+						</td>
+						<td>
+							{{ user.email }}
+						</td>
+						<td>
+							{{ user.email_confirmed }}
+						</td>
+						<td>
+							{{ user.is_admin }}
+						</td>
+						<td>
+							{{ user.is_subscriber }}
+						</td>
+						<td>
+							{{ user.date_created.strftime('%Y-%m-%d') }}<br>
+							{{ user.date_created.strftime('%H:%M:%S') }}
+						</td>
+						<td>
+							{{ user.last_seen.strftime('%Y-%m-%d') }}<br>
+							{{ user.last_seen.strftime('%H:%M:%S') }}
+						</td>
+					</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+
+</main>
+
+{% endblock %}
+
+{% block script %}
+{% endblock %}

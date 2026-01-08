@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en-US">
+	<head>
+		<!-- Google tag (gtag.js) -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q337NE69WS"></script>
+
+		<script>
+  			window.dataLayer = window.dataLayer || [];
+  			function gtag(){dataLayer.push(arguments);}
+  			gtag('js', new Date());
+
+  			gtag('config', 'G-Q337NE69WS');
+		</script>
+
+		<!-- Google Adsense -->
+		<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4002801262972686" crossorigin="anonymous"></script>
+
+		<meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1" />
+
+		{% if title %}
+		<title>{{ title }} - Deutro</title>
+		{% else %}
+		<title>Deutro</title>
+		{% endif %}
+
+		<!-- CSS Styling -->
+		<link 
+			rel="stylesheet"
+			href="{{ url_for('static', filename='css/fonts/fonts.css') }}"
+		/>
+		<link 
+			rel="stylesheet" 
+			href="{{ url_for('static', filename='css/lib/tailwind.css') }}" 
+		/>
+		<link 
+			rel="stylesheet" 
+			href="{{ url_for('static', filename='css/base.css') }}" 
+		/>
+		<link 
+			rel="stylesheet" 
+			href="{{ url_for('static', filename='css/navigation.css') }}" 
+		/>
+		<link 
+			rel="stylesheet" 
+			href="{{ url_for('static', filename='css/error.css') }}" 
+		/>
+		<link 
+			rel="stylesheet" 
+			href="{{ url_for('static', filename='css/flash.css') }}" 
+		/>
+
+		{% block styles %}
+		{% endblock %}
+
+		<!-- Custom Javascript -->
+		{% block scripts %}
+			{{ moment.include_moment() }}
+			<script src="{{ url_for('static', filename='javascript/lib/jquery.js') }}"></script>
+			<script src="{{ url_for('static', filename='javascript/base.js') }}"></script>
+			<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+		{% endblock %}
+
+		<!-- Favicon -->
+		<link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/favicon/apple-touch-icon.png') }}" />
+		<link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon/favicon-32x32.png') }}" />
+		<link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/favicon/favicon-16x16.png') }}" />
+		<link rel="manifest" href="{{ url_for('static', filename='img/favicon/site.webmanifest') }}" />
+	</head>
+
+	<body>
+
+		<nav class="top-nav">
+			<div>
+				<a title="Homepage"
+					href="{{ url_for('index.index') }}" 
+					meta="Links to Homepage"
+				>
+					<img alt="Deutro Lettering Logo"
+						src="{{ url_for('static', filename='img/logo.svg') }}"
+						class="logo"
+					/>
+				</a>
+			</div>
+
+			<ul class="menu">
+				<!-- Horizontal Navigation Menu -->
+				{% if current_user.is_anonymous %}
+				<li>
+					<a title="Login Page"
+						href="{{ url_for('auth.login') }}"
+					>
+						Login
+					</a>
+				</li>
+				<li>
+					<a title="Donate Page"
+						href="{{ url_for('index.donate') }}"
+						id="donate"
+					>
+						Donate
+					</a>
+				</li>
+				{% else %}
+				<li>
+					<a title="Profile Page"
+						href="{{ url_for('profile.user', username=current_user.username) }}"
+					>
+						Profile
+					</a>
+				</li>
+				<li>
+					<a title="Settings Page"
+						href="{{ url_for('settings.settings', username=current_user.username) }}"
+					>
+						Settings
+					</a>
+				</li>
+				<li>
+					<a title="Logout"
+						href="{{ url_for('auth.logout') }}"
+					>
+						Logout
+					</a>
+				</li>
+				{% endif %}
+				<!-- Dropdown Navigation Menu -->
+				<li>
+					<input id="dropdown-toggle" type="checkbox" />
+					<label class='dropdown-button-container' for="dropdown-toggle">
+						<div class="dropdown-button"></div>
+					</label>
+					<ul class="dropdown">
+						<li>
+							<a title="Homepage"
+								href="{{ url_for('index.index') }}"
+							>
+								Home
+							</a>
+						</li>
+						<li>
+							<a title="Chess Page"
+								href="{{ url_for('chess.chess') }}"
+							>
+								Chess
+							</a>
+						</li>
+						<li>
+							<a title="Literature Page"
+								href="{{ url_for('literature.articles') }}"
+							>
+								Literature
+							</a>
+						</li>
+						<li>
+							<a title="Design Page"
+								 href="{{ url_for('design.design') }}"
+							>
+								Design
+							</a>
+						</li>
+					</ul>
+				</li>
+			</ul>
+		</nav>
+
+		<div class="flash-container">
+			{% with messages = get_flashed_messages(with_categories=True) %}
+				{% if messages %}
+					{% for category, message in messages %}
+						<div class="flash flash-{{category}}">
+							{{ message }}
+							<span class="close-btn" onclick="this.parentElement.style.opacity=0;">
+								<svg width="12" height="12" version="1.1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+									<path d="m49.941 35.891 33.531-33.531 14.168 14.168-33.531 33.414 33.531 33.531-14.168 14.168-33.531-33.531-33.414 33.531-14.168-14.168 33.531-33.531-33.531-33.414 14.168-14.168z" fill-rule="evenodd" fill="currentColor"/>
+								</svg>
+							</span>
+						</div>
+					{% endfor %}
+				{% endif %}
+			{% endwith %}
+		</div>
+		<div class="flash-container flash-visibility">
+			<div class="flash">
+				<span id="flash-text"></span>
+			</div>
+		</div>
+
+		{% block content %}{% endblock %}
+
+		<footer>
+			<p>
+				&copy; {{ moment().format('YYYY') }} | 
+				<a title="Homepage"
+					href="{{ url_for('index.index') }}"
+				>
+					Deutro
+				</a> 
+					| All Rights Reserved | 
+				<a title="Contact"
+					 class="contact"
+					 id="deutro@deutro.com"
+				>
+					Contact
+				</a> |
+				<a title="Donate"
+					 href="{{ url_for('index.donate') }}"
+				>
+					Donate
+				</a>
+			</p>
+		</footer>
+
+	</body>
+</html>
+
+{% block script %}
+{% endblock %}

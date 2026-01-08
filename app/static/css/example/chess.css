@@ -1,0 +1,53 @@
+.chess {
+}
+
+.chessboard {
+	justify-content: center;
+	width: 360px;
+}
+
+.chess-buttons {
+	display: flex;
+	justify-content: center;
+}
+
+.fen-container {
+	width: 100%;
+	text-align: center;
+}
+
+.fen-string {
+	font-size: 13px;
+	font-family: 'Work Sans', sans-serif;
+	color: #CCC;
+}
+
+.left-div, .right-div, h3 {
+	text-decoration: underline;
+	text-underline-offset: .3em;
+
+}
+
+@media (max-width: 300px) {
+	.chessboard {
+		width: 240px;
+	}
+}
+
+@media (max-width: 480px) {
+	.chessboard {
+		width: 360px;
+	}
+	.fen-string {
+		font-size: 9px;
+	}
+}
+
+@media (min-width: 840px) {
+	.chessboard {
+		width: 420px;
+	}
+	.fen-string {
+		font-size: 13px;
+	}
+}

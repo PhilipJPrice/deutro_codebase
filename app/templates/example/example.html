@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+<!-- CSS Styles -->
+{% block styles %}
+	<link 
+		rel="stylesheet"
+		href="{{ url_for('static', filename='css/fonts/fonts.css') }}"
+	/>
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/example/main.css') }}"
+	/>
+
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/components/sidebar.css') }}"
+	/>
+
+	<!-- Sub-CSS Files -->
+	{% block substyles %}
+	{% endblock %}
+
+{% endblock %}
+
+<!-- JavaScript Files -->
+{% block script %}
+	<script src="{{ url_for('static', filename='javascript/lib/jquery.js') }}"></script>
+	<script type="module" src="{{ url_for('static', 
+		filename='javascript/components/sidebar.js') }}"></script>
+
+	<!-- Sub-JavaScript Files -->
+	{% block subscripts %}
+	{% endblock %}
+{% endblock %}
+
+<!-- Main Block Content -->
+{% block content %}
+<main>
+
+	<!-- Sidebar -->
+	{% include 'components/_sidebar.html' %}
+
+	<!-- Main Div-->
+	<div class="main-div">
+		
+		<div class="top-buttons">
+			<button id="create" class="button mr-10">Create</button>
+			<button id="edit" class="button mr-10">Edit</button>
+			<button id="delete" class="button">Delete</button>
+		</div>
+
+		<!-- Top Div -->
+		<div class="top-div">
+			{% block top %}
+			{% endblock %}
+		</div>
+
+		{% block fen %}
+		{% endblock %}
+
+		<!-- Secondary Div -->
+		<div class="secondary-div">
+
+			<!-- Left Div / Mobile Top Secondary Div -->
+			<div class="left-div">
+				<div class="left-inner">
+					{% block left %}
+					{% endblock %}
+				</div>
+			</div>
+			
+			<!-- Center Div / Mobile Second Secondary Div -->
+			<div class="center-div">
+				<div class="center-inner">
+					<!-- Inner Center Block -->
+					{% block center %}
+					{% endblock %}
+				</div>
+			</div>
+
+			<!-- Right Div / Mobile Third Secondary Div -->
+			<div class="right-div">
+				<div class="right-inner">
+					{% block right %}
+					{% endblock %}
+				</div>
+			</div>
+
+		</div>
+
+	</div>
+
+</main>
+
+{% endblock %}

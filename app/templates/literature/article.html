@@ -1,0 +1,105 @@
+{% extends 'main.html' %}
+
+{% block substyles %}
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/components/buttons.css') }}"
+	/>
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/literature.css') }}"
+	/>
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/article.css') }}"
+	/>
+{% endblock %}
+
+{% block subscripts %}
+	<script 
+		src="{{ url_for('static', filename='javascript/literature/articles.js') }}">
+	</script>
+{% endblock %}
+
+{% block buttons %}
+	{% if user == current_user.username %}
+		<a title="Edit Article"
+			href="{{ url_for('literature.edit_article', post_id=article.id) }}"
+			class="button"
+			meta="Link to Edit Article page"
+		>
+		Edit
+		</a>
+		<a title="Delete Article"
+			href="#delete_popup1"
+			class="button"
+			meta="Deletes Article" 
+		>
+			Delete
+		</a>
+	{% endif %}
+	<a title="Back to Articles Page"
+		href="{{ url_for('literature.articles') }}" 
+		class="button"
+		meta="Link to Articles Page"
+	>
+		Back
+	</a>
+{% endblock %}
+
+{% block title %}
+	{{ article.title }}
+{% endblock %}
+
+{% block category %}
+	<span>By 
+		<a title="{{ user }} Profile Page"
+			href="/profile/{{ user }}" 
+			meta="Link to  author {{ user }}'s profile page"
+		>{{ user }}
+		</a>
+	</span>
+{% endblock %}
+
+{% block subcategory %}
+	<span>
+		Published on 
+		{{ article.timestamp.strftime('%d %B, %Y') }}
+	</span>
+{% endblock %}
+
+{% block center %}
+	<article>
+		<div>
+			<p class="article"> {{ article.body | safe }} </p>
+		</div>
+	</article>
+
+	<div id="delete_popup1" class="delete_overlay">
+		<div class="delete_popup">
+			<a title="Close"
+				id="delete_close" 
+				class="delete_close" 
+				href='#'
+			>
+				&times;
+			</a>
+			<h2>Are you sure you want to delete article?</h2>
+			<span class="delete-span">
+				<a title="Deletes Article"
+					href="{{ url_for('literature.delete_article', post_id=article.id) }}"
+					class="mr-2"
+					onclick="return document.getElementById('close').click()"
+				>
+					Yes
+				</a>
+				<a title="Closes Window"
+					href="#"
+					onclick="return document.getElementById('close').click()"
+				>
+					No
+				</a>
+			</span>
+		</div>
+	</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+form {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+table {
+	justify-content: center;
+}
+
+th {
+	border-bottom: 2px solid #FFF;
+}
+
+.tr {
+	border-bottom: 2px solid #FFF;
+}
+
+td {
+	text-align: center;
+}
+
+.center-div {
+	min-height: 60vh !important;
+}
+
+.sidebar-div {
+	display: none !important;
+}
+
+.delete, .error {
+	color: #FF0000;
+}
+
+.btn{  
+  border-radius: 4px;
+  height: 28px;
+  font-size: 12px;
+  text-transform: uppercase;
+  padding: 0 12px;
+  letter-spacing: 1px;
+	margin-top: .75em;
+  display: -webkit-inline-flex;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-align-items: center;
+  -moz-align-items: center;
+  -ms-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  -moz-justify-content: center;
+  -ms-justify-content: center;
+  justify-content: center;
+  -ms-flex-pack: center;
+  text-align: center;
+  border: none;
+  background-color: rgba(16,39,112,.8);
+  color: white;
+}
+.btn:active,
+.btn:focus{  
+  background-color: #102770;
+  color: #ffd700;
+  box-shadow: 0 4px 16px 0 rgba(16,39,112,.2);
+}
+.btn:hover{  
+  background-color: #102770;
+  color: #ffd700;
+  box-shadow: 0 4px 16px 0 rgba(255,235,167,.2);
+}
+
+.font-form{
+	background-color: rgb(31, 41, 55); 
+	color: white; 
+	font-family: 'Poppins', sans-serif;
+	font-weight: 500; 
+	font-size: 1rem; 
+	line-height: 1.2rem;
+	text-align: center;
+	margin-bottom: .5em;
+}

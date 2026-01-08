@@ -1,0 +1,14 @@
+<p>Dear {{ user.username }},</p>
+<p>
+	Confirm your email by 
+	<a href="{{ email_str }}">
+		clicking here
+	</a>.
+</p>
+<p>Link is valid for 15 minutes</p>
+<p>Alternatively, you can paste the following link in your browser's address bar:</p>
+<p>{{ email_str }}</p>
+<p>If you have not registered for Deutro or have already confirmed your email, simply ignore this message.</p>
+<p>Sincerely,</p>
+<br />
+<p>Deutro</p>

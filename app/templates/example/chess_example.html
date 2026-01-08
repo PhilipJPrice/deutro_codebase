@@ -1,0 +1,71 @@
+{% extends 'example/example.html' %}
+
+{% block substyles %}
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/lib/board.css') }}"
+	/>
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/example/chess.css') }}"
+	/>
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/components/buttons.css') }}"
+	/>
+{% endblock %}
+
+{% block subscripts %}
+	<script>var exports = {};
+	</script>
+	<script src="{{ url_for('static', filename='javascript/lib/jquery.js') }}"></script>
+	<script 
+		src="{{ url_for('static', filename='javascript/lib/board.js') }}">
+	</script>
+	<script 
+		type="module" 
+		src="{{ url_for('static', filename='javascript/chess/moves.js') }}">
+	</script>
+	<script 
+		src="{{ url_for('static', filename='javascript/chess/page.js') }}">
+	</script>
+{% endblock %}
+
+{% block top %}
+	<div class="top-text">
+		<h1>Encyclopedia of Chess Openings (ECO)</h1>
+		<h2>A00-A99: Flank Openings</h2>
+		<h3></h3>
+		<p>Flank Openings are characterized by opening pathways on the edges of the board. These are the first openings listed in the Encyclopedia of Chess Openings (ECO).</p>
+	</div>
+{% endblock %}
+
+{% block left %}
+	<div>
+		<h2>PGN History</h2>
+	</div>
+{% endblock %}
+
+{% block fen %}
+	<div class="fen-container">
+		<a id="fen" class="fen-string"></a>
+	</div>
+{% endblock %}
+
+{% block center %}
+	<div class="chess">
+		<div id="myBoard" class="chessboard"></div>
+		<div class="chess-buttons">
+			<button id="prevBtn" class="button mr-10">Prev</button>
+			<button id="nextBtn" class="button mr-10">Next</button>
+			<button id="startBtn" class="button mr-10">Start</button>
+			<button id="flipOrientationBtn" class="button">Flip</button>
+		</div>
+	</div>
+{% endblock %}
+
+{% block right %}
+	<div>
+		<h2>PGN List</h2>
+	</div>
+{% endblock %}

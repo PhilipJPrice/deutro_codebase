@@ -1,0 +1,42 @@
+/* -----Index----- */
+.main_section {
+	width: 100vw;
+	min-height: 80vh;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	margin-top: 2rem;
+}
+
+.subsection {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	color: #FFF !important;
+	text-align: center;
+	margin-bottom: 20vh;
+}
+
+/* -----Animations----- */
+.animate{display: hidden}
+.animate:hover{animation: bounce .32s;animation-direction: alternate;animation-iteration-count: infinite;}
+@keyframes bounce{from {transform: translate3d(0,0,0);}to {transform: translate3d(0, -7px, 0);}}
+
+/* -----Responsiveness----- */
+@media (max-width:420px){
+	.main_section{
+		display: flex;
+		flex-direction: column;
+		max-height: 90vh;
+	}
+	.subsection {
+		margin-top: 2vh;
+		margin-bottom: 10vh;
+	}
+}
+
+@media (min-width:768px){
+}
+
+@media(min-width: 1024px){
+}

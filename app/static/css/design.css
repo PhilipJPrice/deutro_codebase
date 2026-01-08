@@ -1,0 +1,145 @@
+.circle {
+	width: calc(45vw / 17);
+	height: calc(45vw / 17);
+	border-radius: 50%;
+	border: .5px solid #DDD;
+}
+
+.circle:hover {
+  border: 1px solid #ffd700;
+  box-shadow: 0 4px 16px 0 rgba(255,235,167,.2);
+}
+
+/* ----- Tooltip ----- */
+.tooltip {
+	position: relative;
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: auto;
+  color: black;
+  text-align: center;
+  border-radius: 10px;
+  padding: 5px 0;
+  position: absolute;
+  z-index: 1;
+  border:3px solid black;
+  bottom: 100%;
+  left: 50%;
+  background-color:white;
+  opacity: 0;
+  transition: opacity .5s;
+	margin-left: -30px;
+}
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+	animation: fade-in 1s ease-in forwards, fade-out 1s 2s ease-out forwards;
+}
+@keyframes fade-in {
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes fade-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/*----- Button -----*/
+.button{
+	font-size: 22px !important;
+	margin-top: 0;
+}
+
+.top-text h1, .top-text h2, .top-text h3, .top-text p {
+	padding: 0 0;
+	margin: 0 0;
+}
+
+.top-text p {
+	margin-bottom: 10px;
+}
+
+.right-div h2 {
+	text-decoration: underline !important;
+	text-underline-offset: .3em;
+}
+
+.sidebar-div {
+	display: none !important;
+}
+
+.palette {
+	display: grid;
+	grid-template-columns: 35px 100px;
+	text-align: center;
+	justify-content: center;
+	align-items: center;
+	margin-top: 20px;
+}
+
+.palette-grid {
+	border: 1px solid #EEE;
+	height: 50px;
+}
+
+.palette-text {
+	color: #EEE !important;
+}
+
+.bottom-div {
+	margin-top: 0;
+	padding-top: 0;
+}
+
+.palette-button {
+	font-size: 10px !important;
+	margin: 20px 0 0 10px;
+}
+
+@media (max-width: 300px){
+	.circle {
+		width: calc(70vw / 17);
+		height: calc(70vw / 17);
+	}
+}
+
+@media (max-width: 420px){
+	.circle {
+		width: calc(74vw / 17);
+		height: calc(74vw / 17);
+	}
+	.center-div {
+		order: 2 !important;
+	}
+	.right-div {
+		order: 1 !important;
+		display: none !important;
+	}
+	.palette {
+		display: flex;
+		flex-direction: row;
+	}
+	.palette-grid {
+		width: 40px;
+	}
+	.palette-button {
+		display: none;
+	}
+	td{
+		padding: 10px 0;
+	}
+}
+
+@media (min-width: 900px) {
+	.circle {
+		width: calc(30vw / 17);
+		height: calc(30vw / 17);
+	}
+}

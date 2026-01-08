@@ -1,0 +1,121 @@
+/* -----Settings----- */
+.settings-main {
+	min-height: 85vh;
+	max-width: 95vw;
+}
+
+.settings-header {
+	display: flex;
+	justify-content: end;
+}
+
+.settings-header span {
+	display: flex;
+}
+
+/* -----Delete Profile----- */
+.delete-profile-btn{
+  border-radius: 8px;
+  height: 33px;
+  font-size: 11px;
+  font-weight: 450;
+  text-transform: uppercase;
+  padding: 0 20px;
+  letter-spacing: 1px;
+	margin-top: .75em;
+	margin-left: .5em;
+	margin-right: .5em;
+  display: -webkit-inline-flex;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-align-items: center;
+  -moz-align-items: center;
+  -ms-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  -moz-justify-content: center;
+  -ms-justify-content: center;
+  justify-content: center;
+  -ms-flex-pack: center;
+  text-align: center;
+  border: none;
+  background-color: rgba(16,39,112,.8);
+  color: white !important;
+}
+.delete-profile-btn:active,
+.delete-profile-btn:focus{
+	background-color: #102770;
+  color: #ffd700;
+  box-shadow: 0 4px 16px 0 rgba(16,39,112,.2);
+}
+.delete-profile-btn:hover{
+	background-color: #102770;
+  color: #ffd700;
+  box-shadow: 0 4px 16px 0 rgba(255,235,167,.2);
+}
+
+/* -----Password Popup----- */
+.delete-profile-span {
+	display: flex;
+	justify-content: center;
+	margin-top: 1em;
+}
+
+.delete-profile-overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.7);
+  transition: opacity 500ms;
+  visibility: hidden;
+  opacity: 0;
+}
+.delete-profile-overlay:target {
+  visibility: visible;
+  opacity: 1;
+}
+
+.delete-profile-popup {
+  margin: 70px auto;
+	margin-top: 30vh;
+  padding: 20px;
+  background: rgb(14, 14, 14);
+	border: 2px solid #ffd700;
+  border-radius: 5px;
+  width: auto;
+  position: relative;
+  transition: all 5s ease-in-out;
+	color: white;
+}
+
+.delete-profile-popup h2 {
+  margin-top: 0;
+  color: #FFF;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+.delete-profile-popup .delete-profile-close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  transition: all 200ms;
+  font-size: 30px;
+  font-weight: bold;
+  text-decoration: none;
+  color: #fff;
+}
+.delete-profile-popup .delete-profile-close:hover {
+  color: #ffd700;
+}
+.delete_profile-popup .delete_content{
+  max-height: 30%;
+  overflow: auto;
+}
+
+@media(max-width: 540px) {
+	.delete-profile-popup h2 {
+		margin-top: 1.7rem;
+	}
+}

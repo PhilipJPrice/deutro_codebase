@@ -1,0 +1,34 @@
+html, body{
+  font-family: 'Lucida Handwriting', cursive !important;
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #c4c3ca;
+  background-color: #FF60AF;
+  background-size:cover;
+  overflow-x: hidden;
+  background-attachment: fixed;
+	height: 100vh;
+	width: 100vw;
+}
+
+
+.video {
+	width: 100%;
+	height: auto;
+	border: 4px solid #FFE7D0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: 'Lucida Handwriting', cursive !important;
+	font-size: 4em;
+	color: white;
+	text-underline-offset: 15%;
+	text-decoration: underline;
+	margin: 0px !important;
+	padding: 0px !important;
+}
+
+.sidebar-div {
+	display: none !important;
+}

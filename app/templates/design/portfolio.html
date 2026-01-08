@@ -1,0 +1,56 @@
+{% extends 'main.html' %}
+
+{% block substyles %}
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/portfolio.css') }}"
+	/>
+{% endblock %}
+
+{% block subscripts %}
+	<!-- Import PDF.js Express Viewer as a script tag from the lib folder using a relative path -->
+	<script src="{{ url_for('static', filename='javascript/lib/pdf/lib/webviewer.min.js') }}"></script>
+	<script>
+  WebViewer({
+		path: "../static/javascript/lib/pdf/lib", // path to the PDF.js Express'lib' folder on your server
+    licenseKey: 'qozXj6RuTLHJ5LDUFIri',
+    initialDoc: '../static/img/portfolio/PhilipJustinPrice-Resume.pdf',
+    // initialDoc: '/path/to/my/file.pdf',  // You can also use documents on your server
+  }, document.getElementById('viewer'))
+  .then(instance => {
+		document.getElementById('select').onchange = (e) => {
+			instance.UI.loadDocument(e.target.value);
+		};
+    // now you can access APIs through the WebViewer instance
+    const { Core, UI } = instance;
+
+    // adding an event listener for when a document is loaded
+    Core.documentViewer.addEventListener('documentLoaded', () => {
+      console.log('document loaded');
+    });
+
+    // adding an event listener for when the page number has changed
+    Core.documentViewer.addEventListener('pageNumberUpdated', (pageNumber) => {
+      console.log(`Page number is: ${pageNumber}`);
+    });
+  });
+</script>
+{% endblock %}
+
+{% block top %}
+	<h1 style="text-align: center;">Portfolio</h1>
+	<aside style="display: flex; flex-direction: column;">
+		<h2 style="text-align: center;">Choose a file to view</h2>
+		<select id="select" class="justify-content: center">
+			<option value="/../static/img/portfolio/PhilipJustinPrice-Resume.pdf">Resume</option>,
+			<option value="/../static/img/portfolio/AutoCAD-Portfolio-Book.pdf">AutoCAD Booklet</option>,
+			<option value="/../static/img/portfolio/Lesson5.pdf">Brochure Booklet</option>
+		</select>
+	</aside><br />
+	<div class="portfolio">
+		<div id="viewer" class="pdf"></div></br></br>
+		<img src="/../static/img/portfolio/airflow.png" alt="Airflow" class="images"></br></br>
+		<img src="/../static/img/portfolio/Exercise.png" alt="Building Plans" class="images"></br></br>
+		<img src="/../static/img/portfolio/building.png" alt="Interior Building" class="images"></br></br>
+	</div>
+{% endblock %}

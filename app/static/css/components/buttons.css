@@ -1,0 +1,38 @@
+.button{  
+	font-family: 'Montserrat', sans-serif;
+  border-radius: 8px;
+  height: 32px;
+  font-size: 12px;
+  font-weight: 350;
+  text-transform: uppercase;
+  padding: 0 20px;
+  letter-spacing: 1px;
+	margin-top: .75em;
+  display: -webkit-inline-flex;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-align-items: center;
+  -moz-align-items: center;
+  -ms-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  -moz-justify-content: center;
+  -ms-justify-content: center;
+  justify-content: center;
+  -ms-flex-pack: center;
+  text-align: center;
+  border: none;
+  background-color: rgba(16,39,112,.8);
+  color: white;
+}
+.button:hover{  
+  background-color: #102770 !important;
+  color: #ffd700 !important;
+  box-shadow: 0 4px 16px 0 rgba(255,235,167,.2) !important;
+}
+.button:active,
+.header-btn:focus{
+	background-color: #102770 !important;
+  color: #ffd700 !important;
+  box-shadow: 0 4px 16px 0 rgba(16,39,112,.2) !important;
+}

@@ -1,0 +1,14 @@
+Dear {{ user.username }},<br />
+<br />
+To confirm your email click on the following link:<br />
+<br />
+{{ email_str }}<br />
+<br />
+Link is valid for 15 minutes<br />
+<br />
+If this is not your account or you have already confirmed your email, simply ignore this message.<br />
+<br />
+<br />
+Sincerely,<br />
+<br />
+Deutro, LLC

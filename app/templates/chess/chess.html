@@ -1,0 +1,131 @@
+{% extends 'main.html' %}
+
+{% block substyles %}
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/lib/board.css') }}"
+	/>
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/chess.css') }}"
+	/>
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/components/buttons.css') }}"
+	/>
+{% endblock %}
+
+{% block subscripts %}
+	<script>var exports = {};
+	</script>
+	<script 
+		src="{{ url_for('static', filename='javascript/lib/board.js') }}">
+	</script>
+	<script 
+		type="module" 
+		src="{{ url_for('static', filename='javascript/chess/moves.js') }}">
+	</script>
+	<script 
+		type="module"
+		src="{{ url_for('static', filename='javascript/chess/page.js') }}">
+	</script>
+	<script 
+		src="{{ url_for('static', filename='javascript/chess/chess_sidebar.js') }}">
+	</script>
+{% endblock %}
+
+{% block buttons %}
+	<!--<button id="create" class="button mr-10">Create</button>
+	<button id="edit" class="button mr-10">Edit</button>
+	<button id="delete" class="button">Delete</button>-->
+{% endblock %}
+
+{% block top %}
+{% endblock %}
+
+{% block left %}
+	<div>
+		<h2>PGN History</h2>
+		<div id="pgn-history" class="pgn"></div>
+		<button id="clear" class="button pgn-button">Clear</button>
+	</div>
+{% endblock %}
+
+{% block fen %}
+	<div class="fen-container">
+		<a id="fen" class="fen-string"></a>
+	</div>
+{% endblock %}
+
+{% block center %}
+	<div class="chess">
+		<div id="myBoard" class="chessboard"></div>
+		<div class="chess-buttons">
+			<button id="prevBtn" class="button mr-10">Prev</button>
+			<button id="nextBtn" class="button mr-10">Next</button>
+			<button id="startBtn" class="button mr-10">Start</button>
+			<button id="flipOrientationBtn" class="button">Flip</button>
+		</div>
+	</div>
+	<!-- FEN FORM
+	<div>
+			<form action="" method="post">
+			{ fen_form.csrf_token }}
+			{ fen_form.hidden_tag() }}
+			<p>
+				{ fen_form.fen_field.label }}<br />
+				{ fen_form.fen_field(size=52, class_="") }}<br />
+				% for error in fen_form.fen_field.errors %}
+					<span style="color: red;">{ error }}</span>
+				% endfor %}
+				{ fen_form.send(class_="") }}
+			</p>
+		</form>
+	</div> -->
+	<div>
+		<form action="" method="post">
+			{{ form.csrf_token }}
+			{{ form.hidden_tag() }}
+			<!-- PGN FORM
+			<p>
+				{ form.name.label }}<br>
+				{ form.name(size=52, class_="") }}<br>
+				% for error in form.name.errors %}
+					<span style="color: red;">{ error }}</span>
+				% endfor %}
+			</p> -->
+			<p>
+				{{ form.pgn.label }}<br>
+				{{ form.pgn(cols=42, rows=7, class_="") }}<br>
+				{% for error in form.pgn.errors %}
+					<span style="color: red;">{{ error }}</span>
+				{% endfor %}
+			</p>
+			<!--
+			<p>
+				{ form.stage.label }}<br>
+				{ form.stage(class_="") }}<br>
+				% for error in form.stage.errors %}
+					<span style="color: red;">{ error }}</span>
+				% endfor %}
+			</p>
+			<p>{ form.submit(class_="") }}</p>
+			-->
+		</form>
+	</div>
+{% endblock %}
+
+{% block right %}
+	<div>
+		<h2>PGN List</h2>
+		<div id="pgn-list" class="pgn"></div>
+		<button id="hide" class="button pgn-button">Hide</button>
+	</div>
+{% endblock %}
+
+{% block bottom %}
+	<!--<div>
+		<h2>Compare Position (FEN)</h2>
+		<button id="compare" class="button pgn-button">Compare</button>
+	</div>-->
+{% endblock %}

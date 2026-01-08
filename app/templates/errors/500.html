@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="error-main">
+	<div class="error-page">
+		<h1>
+			Internal Server Error (500)
+		</h1>
+			<h4>
+				An unexpected error has occurred and the administrator has been notified.<br />
+				Sorry for the inconvenience.
+			</h4>
+
+		<p>
+			<a title="Back to Deutro Homepage"
+				href="{{ url_for('index.index') }}"
+				class="error-link"
+			>
+				Back to Deutro
+			</a>
+		</p>
+	</div>
+</main>
+{% endblock %}

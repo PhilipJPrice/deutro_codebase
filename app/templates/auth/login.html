@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block styles %}
+		<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
+{% endblock %}
+
+{% block content %}
+
+	<main class="auth_section">
+
+		<div>
+			<h3>
+				<span class="activeAuth" style="margin-right: .5em">Login</span>
+
+				<span>
+					<a title="Register Page"
+						class="inactiveAuth" 
+						href="{{ url_for('auth.register') }}">
+						Register
+					</a>
+				</span>
+			</h3>
+
+			<div class="card">
+				<h2 class="card_title">Login</h2>
+
+				<form action="" method="post" onsubmit="return check_form()">
+					{{ login.csrf_token }}
+					{{ login.hidden_tag() }}
+					<p>
+						{{ login.username.label }}<br>
+						{{ login.username(size=32, id="name", class_="font-form") }}<br>
+						{% if login.username.errors %}
+						{% for error in login.username.errors %}
+							<span style="color: #ff0000;"> {{ error }} </span>
+						{% endfor %}
+						{% endif %}
+					</p>
+					<p>
+						{{ login.password.label }}<br>
+						{{ login.password(size=32, class_="font-form") }}<br>
+						{% for error in login.password.errors %}
+							<span style="color: #ff0000;"> {{ error }} </span>
+						{% endfor %}
+					</p>
+					<a>{{ login.remember_me(class_="pointer") }} {{ login.remember_me.label }}</a>
+					<div class="g-recaptcha recaptcha" data-sitekey={{ site_key }}  data-theme="dark"></div>
+					<p>{{ login.submit(class_="btn") }}</p>
+					<p style="margin-top: 1.5em">
+						<a href="#popup1" title="Reset Password Popup">Reset Password</a>
+					</p>
+				</form>
+
+				<div id="popup1" class="overlay">
+					<div class="popup">
+						<a id="close" class="close" href='#'>&times;</a>
+						<h2>Reset Password</h2>
+						<form action="" method="post" 
+							onsubmit="return document.getElementById('close').click()">
+							{{ reset.csrf_token }}
+							{{ reset.hidden_tag() }}
+							<p>
+								{{ reset.email.label }}<br>
+								{{ reset.email(size=32, class_="font-form") }}<br>
+								{% for reset_error in reset.email.errors %}
+									<span style="color: #ff0000;"> {{ reset_error }} </span>
+								{% endfor %}
+							</p>
+							<p>{{ reset.submit(class_="btn")}}</p>
+						</form>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</main>
+
+{% endblock %}

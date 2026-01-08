@@ -1,0 +1,84 @@
+{% extends 'main.html' %}
+
+{% block substyles %}
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/components/buttons.css') }}"
+	/>
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/design.css') }}"
+	/>
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/components/sidebar.css') }}"
+	/>
+{% endblock %}
+
+{% block subscripts %}
+	<script src="{{ url_for('static', filename='javascript/lib/jquery.js') }}"></script>
+	<script 
+		src="{{ url_for('static', filename='javascript/design/colors.js') }}">
+	</script>
+{% endblock %}
+
+{% block buttons %}
+	<div>
+		<button id="add" class="button palette-button">Add</button>
+		<button id="delete" class="button palette-button">Delete</button>
+		<button id="clear" class="button palette-button">Clear</button>
+	</div>
+{% endblock %}
+
+{% block center %}
+		<div id="colors" class="colors-content">
+			<table>
+				<tr id="17">
+				</tr>
+				<tr id="16">
+				</tr>
+				<tr id="15">
+				</tr>
+				<tr id="14">
+				</tr>
+				<tr id="13">
+				</tr>
+				<tr id="12">
+				</tr>
+				<tr id="11">
+				</tr>
+				<tr id="10">
+				</tr>
+				<tr id="9">
+				</tr>
+				<tr id="8">
+				</tr>
+				<tr id="7">
+				</tr>
+				<tr id="6">
+				</tr>
+				<tr id="5">
+				</tr>
+				<tr id="4">
+				</tr>
+				<tr id="3">
+				</tr>
+				<tr id="2">
+				</tr>
+				<tr id="1">
+				</tr>
+			</table>
+		</div>
+{% endblock %}
+
+{% block right %}
+	<h2 id="right-text"></h2>
+	<div id="palette" class="palette"></div>
+{% endblock %}
+
+{% block bottom %}
+<div>
+	<button id="prev" class="button">&lt;</button>
+	<button id="next" class="button">&gt;</button>
+</div>
+{% endblock %}

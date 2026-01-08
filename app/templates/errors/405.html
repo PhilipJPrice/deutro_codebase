@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="error-main">
+	<div class="error-page">
+		<h1>Method Not Allowed (405)</h1>
+		<h4>The requested method is not supported by this resource.</h4>
+		<p>
+			<a title="Link to Deutro Homepage"
+				href="{{ url_for('index.index') }}"
+				class="error-link"
+			>
+				Back to Deutro
+			</a>
+		</p>
+	</div>
+</main>
+{% endblock %}

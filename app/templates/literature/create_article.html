@@ -1,0 +1,57 @@
+{% extends "main.html" %}
+
+{% block substyles %}
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/components/buttons.css') }}"
+	/>
+	<link 
+		rel="stylesheet" 
+		href="{{ url_for('static', filename='css/author.css') }}"
+	/>
+	<link
+		rel="stylesheet"
+		href="{{ url_for('static', filename='css/lib/summernote/summernote-lite.css') }}"
+	/>
+{% endblock %}
+
+{% block title %}
+	Create Article
+{% endblock %}
+
+{% block center %}
+	<form action="" method="post">
+		{{ form.csrf_token }}
+		{{ form.hidden_tag() }}
+			<div>
+				{{ form.title(
+					class_="title-size title-font", 
+					placeholder=default_title) }}
+					<br /><br />
+				<!-- size=64 -->
+					{% for error in form.title.errors %}
+						<span style="color: red;">{{ error }}</span>
+					{% endfor %}
+			</div>
+			<div>
+				{{ form.body(
+					id_="summernote",
+					class_="note-editable")}}
+				<br />
+				<!-- cols=96, rows=32 -->
+					{% for error in form.body.errors %}
+						<span style="color: #FFF;">{{ error }}</span>
+					{% endfor %}
+			</div>
+
+			<div>
+				{{ form.submit(class_="button") }}
+			</div>
+	</form>
+{% endblock %}
+
+{% block script %}
+			<script src="{{ url_for('static', filename='javascript/lib/jquery.js') }}"></script>
+			<script src="{{ url_for('static', filename='javascript/lib/summernote/summernote-lite.js') }}"></script>
+			<script src="{{ url_for('static', filename='javascript/literature/text-editor.js') }}"></script>
+{% endblock %}

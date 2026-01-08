@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block styles %}
+		<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
+{% endblock %}
+
+{% block content %}
+
+	<main class="auth_section">
+
+		<div>
+
+			<h3>
+				<span>
+					<a title="Login Page"
+						href="{{ url_for('auth.login') }}"
+						class="inactiveAuth"
+						style="margin-right: .5em">
+						Login
+					</a>
+				</span>
+				<span class="activeAuth">Register</span>
+			</h3>
+
+			<div class="card">
+				<h2>Register</h2>
+				<form id="register-form" action="" method="post">
+					{{ register.csrf_token }}
+					{{ register.hidden_tag() }}
+					<p>
+						{{ register.username.label }}<br>
+						{{ register.username(size=32, class_="font-form") }}<br>
+						{% for error in register.username.errors %}
+							<span class="error-message"> {{ error }} <br /></span>
+						{% endfor %}
+					</p>
+					<p>
+						{{ register.email.label }}<br>
+						{{ register.email(size=32, class="font-form") }}<br>
+						{% for error in register.email.errors %}
+							<span class="error-message"> {{ error }} </span>
+						{% endfor %}
+					</p>
+					<p>
+						{{ register.password.label }}<br>
+						{{ register.password(size=32, class_="font-form") }}<br>
+						{% for error in register.password.errors %}
+							<span class="error-message"> {{ error }} </span>
+						{% endfor %}
+					</p>
+					<p>
+						{{ register.password2.label }}<br>
+						{{ register.password2(size=32, class_="font-form") }}<br>
+						{% for error in register.password2.errors %}
+							<span class="error-message"> {{ error }} </span>
+						{% endfor %}
+					</p>
+					<div class="g-recaptcha recaptcha" data-sitekey={{ site_key }} data-theme="dark"></div>
+					<p><button>{{ register.submit(class_="btn") }}</button></p>
+				</form>
+			</div>
+		</div>
+
+	</main>
+
+{% endblock %}

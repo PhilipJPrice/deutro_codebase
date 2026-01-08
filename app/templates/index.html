@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block styles %}
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}" />
+{% endblock %}
+
+{% block content %}
+	<main class="main_section">
+		<!-- Chess Icon -->
+		<div class="subsection">
+			<a title="Chess Page"
+				href="{{ url_for('chess.chess') }}" 
+				meta="Links to Chess Page" 
+				class="animate"
+			>
+				<img alt="Chessboard Icon"
+					src="{{ url_for('static', filename='img/chessboard.svg') }}" 
+				/>
+			</a>
+
+			<span>
+				<a title="Chess Page"
+					href="{{ url_for('chess.chess') }}" 
+				>
+					Chess
+				</a>
+			</span>
+
+    </div>
+
+		<!-- Literature Icon -->
+   	<div class="subsection">
+			<a title="Literature Page"
+				href="{{ url_for('literature.articles') }}" 
+				meta="Links to Literature Page" 
+				class="animate"
+			>
+				<img alt="Deutro Logo Icon"
+					src="{{ url_for('static', filename='img/deutro.svg') }}"
+				/>
+      </a>
+
+			<span>
+				<a title="Literature Page"
+					href="{{ url_for('literature.articles') }}"
+				>
+					Literature
+				</a>
+			</span>
+		</div>
+
+		<!-- Design Icon -->
+    <div class="subsection">
+			<a title="Design Page"
+				href="{{ url_for('design.design') }}" 
+				meta="Links to Design Page" 
+				class="animate"
+			>
+				<img alt="Design Icon"
+					src="{{ url_for('static', filename='img/design.svg') }}" 
+				/>
+      </a>
+
+			<span>
+				<a title="Design Page"
+					href="{{ url_for('design.design') }}" 
+				>
+					Design
+				</a>
+			</span>
+   	</div>
+
+	</main>
+{% endblock %}

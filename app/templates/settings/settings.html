@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block styles %}
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}" />
+{% endblock %}
+
+{% block content %}
+<main class="settings-main">
+	<header>
+		<div class="settings-header">
+			<span>
+				{% if user == current_user %}
+					<h4>
+						<a title="Delete Account"
+							href="#delete-profile1"
+						>
+							Delete Account
+						</a>
+					</h4>
+				{% endif %}
+			</span>
+		</div>
+
+		<div id="delete-profile1" class="delete-profile-overlay">
+			<div class="delete-profile-popup">
+				<a title="Close"
+					id="delete-profile-close"
+					class="delete-profile-close"
+					href='#'
+				>
+					&times;
+				</a>
+				<h2>Are you sure you want to delete account?</h2>
+				<span class="delete-profile-span">
+					<a title="Deletes Account"
+						href="{{ url_for('profile.delete_profile', username=user.username) }}"
+						class="delete-profile-btn"
+						style="margin-right: 1em;"
+						onclick="return document.getElementById('close').click()"
+					>
+						Yes
+					</a>
+					<a title="Closes Window"
+						href="#"
+						class="delete-profile-btn"
+						onclick="return document.getElementById('close').click()"
+					>
+						No
+					</a>
+				</span>
+			</div>
+		</div>
+	</header>
+</main>
+{% endblock %}

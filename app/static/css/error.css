@@ -1,0 +1,16 @@
+/* -----Error Pages----- */
+.error-main {
+	min-height: 65vh;
+	max-width: 95vw;
+}
+
+.error-page {
+	margin-top: 20vh;
+	display: flex;
+	flex-direction: column;
+	text-align: center;
+}
+
+.error-link {
+	text-decoration: underline;
+}

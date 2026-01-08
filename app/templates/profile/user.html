@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block styles %}
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}" />
+{% endblock %}
+
+{% block content %}
+<main class="main-profile">
+	<header>
+		<div class="profile-header">
+			<span>
+				<a title="User Profile Page"
+					href="#"
+					meta="Links to Profile Page (Current Page)"
+				>
+					<img alt="User Avatar"
+						class="avatar" 
+						src="{{ user.avatar(48) }}"
+					/>
+				</a>
+
+				<p>@{{ user.username }}</p>
+			</span>
+		
+			<span>
+				{% if user == current_user %}
+					<h4>
+						<a title="Edit Profile Page"
+							href="{{ url_for('profile.edit_profile', username=user.username) }}"
+						>
+							Edit Profile
+						</a>
+					</h4>
+				{% endif %}
+			</span>
+		</div>
+
+		<span class="last-logged-in">
+			{% if user.last_seen %}
+				<h4>Last logged in:</h4>
+				<p> 
+					{{ moment(user.last_seen).fromNow() }}
+				</p>
+			{% endif %}
+		</span>
+	</header>
+
+	<div class="profile-body">
+		<h4>Bio</h4>
+		{% if user.about_me %}
+			<p>{{ user.about_me }}</p>
+		{% else %}
+			<p>No bio available</p>
+		{% endif %}
+	</div>
+
+	<div class="profile-body">
+		<h4>Interests</h4>
+		{% if user.interests and interests[0]|length > 1 %}
+			<p>
+				{% for i in range(interests|length) %}
+					{% if i < interests|length-1 %}
+					  {{ interests[i] }} |
+					{% else %}
+						{{ interests[i] }}
+          {% endif %}
+				{% endfor %}
+			</p>
+		{% else %}
+			<p>No interests available</p>
+			</p>
+		{% endif %}
+	</div>
+
+	<hr />
+
+	<div class="profile-body">
+		<h4>Recent Activity</h4>
+		{% if posts %}
+			<table>
+				{% for post in posts %}
+					<tr>
+						<td>
+							<h3>
+								<a title="{{ post.title }}"
+									href="{{ url_for('literature.post', post_id=post.id) }}"
+								> 
+									{{ post.title }} 
+								</a>
+							</h3>
+							<p> {{ post.timestamp.strftime('%d %B, %Y')  }} </p>
+						</td>
+					</tr>
+				{% endfor %}
+			</table>
+		{% else %}
+			<p>No recent activity available</p>
+		{% endif %}
+	</div>
+
+	<hr />
+</main>
+
+{% endblock %}
+
+{% block script %}
+{% endblock %}
